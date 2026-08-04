@@ -7,7 +7,7 @@
 <h1 align="center">SnippetAffAIrs</h1>
 
 <p align="center">
-  <b>Your text snippets on a keystroke — everywhere, instantly, in a beautiful UI.</b><br>
+  <b>Your text snippets on a keystroke: everywhere, instantly, in a beautiful UI.</b><br>
   A desktop app that turns a few typed characters into whole blocks of text.
 </p>
 
@@ -26,7 +26,7 @@
 ## What is it? (in one sentence)
 
 You type e.g. `:mail` and your full signature appears instantly. Or `:tel` → your phone number.
-Or `:date` → today's date. **In any application** — email, Word, browser, chat. SnippetAffAIrs is
+Or `:date` → today's date. **In any application**: email, Word, browser, chat. SnippetAffAIrs is
 the clean, simple interface for creating and managing those shortcuts.
 
 <p align="center">
@@ -35,21 +35,28 @@ the clean, simple interface for creating and managing those shortcuts.
 
 ## What can the app do?
 
-- ⌨️ **Manage snippets** — create, edit, delete and search trigger → replacement pairs.
-- 🗂️ **Stay organized** — group snippets across multiple files (e.g. "Work", "Personal").
-- 🟢 **On/off in one click** — see status, start/stop/restart.
-- 🧩 **Package Hub** — install ready-made snippet collections from the espanso community
+- ⌨️ **Manage snippets:** create, edit, delete and search trigger → replacement pairs.
+- 🗂️ **Stay organized:** group snippets across multiple files (e.g. "Work", "Personal"),
+  rename and delete files.
+- ▶️ **Test a snippet:** trigger it directly from the list and see what comes out.
+- ⚠️ **Find duplicate triggers:** if you assign the same trigger twice, only one fires.
+  The app warns you instead of letting you guess.
+- 📅 **Building blocks:** insert date and clipboard content into the text at the click of a button.
+- 🟢 **On/off in one click:** see status, start/stop/restart, toggle autostart.
+- 🧩 **Package Hub:** install ready-made snippet collections from the espanso community
   (emojis, symbols, boilerplate) with a single click.
-- 🛡️ **Safe** — a backup of your file is created automatically before every change.
+- 🩺 **Diagnostics:** log, status and the usual macOS pitfalls in one place.
+- 🛡️ **Safe:** a backup is created before every change, and the original is kept permanently.
+  Both can be restored from within the app.
 
 ---
 
 ## ⬇️ Download & Install (easy)
 
 > **Prerequisite:** SnippetAffAIrs is the interface for the free engine **espanso**.
-> You install that once — a single command or click, see below.
+> You install that once, a single command or click, see below.
 
-### 1. Download SnippetAffAIrs — pick your system
+### 1. Download SnippetAffAIrs: pick your system
 
 <p align="center">
   <a href="https://github.com/clauszeissler-dot/snippetaffairs/releases/latest/download/SnippetAffAIrs-macOS-AppleSilicon.dmg"><img src="https://img.shields.io/badge/macOS-Apple_Silicon_·_.dmg-FC8337?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
@@ -68,7 +75,7 @@ the clean, simple interface for creating and managing those shortcuts.
 
 | System | File | Install |
 |--------|------|---------|
-| 🍎 macOS (Apple Silicon, M1–M4) | `SnippetAffAIrs_…_aarch64.dmg` | Open → drag the app into "Applications" |
+| 🍎 macOS (Apple Silicon) | `SnippetAffAIrs_…_aarch64.dmg` | Open → drag the app into "Applications" |
 | 🍎 macOS (Intel) | `SnippetAffAIrs_…_x64.dmg` | same |
 | 🪟 Windows | `SnippetAffAIrs_…_x64-setup.exe` | Double-click → "Install" |
 | 🐧 Linux | `.AppImage` (make executable) **or** `.deb` | run the AppImage or `sudo dpkg -i …` |
@@ -76,7 +83,7 @@ the clean, simple interface for creating and managing those shortcuts.
 <details>
 <summary>🍎 <b>macOS says "unverified / cannot be opened"?</b> (one time)</summary>
 
-Normal for apps not (yet) signed by Apple — not an error, not a risk. Open it anyway,
+Normal for apps not (yet) signed by Apple, not an error, not a risk. Open it anyway,
 depending on your macOS version:
 
 - **macOS 14 and older:** **right-click the app → "Open" → click "Open" again in the dialog.**
@@ -132,7 +139,7 @@ mechanism, not an error):
 2. **Enable Espanso** in the list (tick the box).
 3. In SnippetAffAIrs click **Start** at the top → the indicator turns **green**.
 
-Now type `:espanso` anywhere — it becomes "Hi there!". Working. ✅
+Now type `:espanso` anywhere, it becomes "Hi there!". Working. ✅
 
 ---
 
@@ -142,7 +149,7 @@ Now type `:espanso` anywhere — it becomes "Hi there!". Working. ✅
 2. **Trigger** = your shortcut (e.g. `:mail`). Tip: starting with `:` avoids accidental triggers
    inside words.
 3. **Replacement** = the text to insert.
-4. **Save** — ready immediately, in any application.
+4. **Save:** ready immediately, in any application.
 
 **Package Hub:** click **🧩 Package Hub** on the left → search → **Install**. Ready-made
 collections (e.g. all emojis via `:emoji`) land directly in your setup.
@@ -152,9 +159,9 @@ collections (e.g. all emojis via `:emoji`) land directly in your setup.
 ## ℹ️ What is espanso?
 
 [espanso](https://espanso.org) is a free, open-source text expander (GPL-3.0) that works entirely
-through simple files — but deliberately ships **without** a graphical interface. **SnippetAffAIrs
+through simple files, but deliberately ships **without** a graphical interface. **SnippetAffAIrs
 is exactly that interface**: a standalone app that makes espanso comfortable and beautiful to use.
-All snippets remain regular espanso files — you're never locked in.
+All snippets remain regular espanso files, you're never locked in.
 
 ---
 
@@ -172,23 +179,29 @@ bun run tauri build    # build an installer for your OS
 ```
 
 Architecture in brief:
-- `src-tauri/src/espanso.rs` — reads/writes espanso's YAML match files (atomic + backup),
+- `src-tauri/src/espanso.rs`: reads/writes espanso's YAML match files (atomic + backup),
   controls service & packages via the espanso CLI.
-- `src/` — React UI in the KI AffAIrs design (sidebar, editor, package hub).
+- `src/`: React UI in the KI AffAIrs design (sidebar, editor, package hub).
 
 Installers for all platforms are built automatically via GitHub Actions (see
-`.github/workflows/release.yml`) — every published tag produces a release with `.exe`, `.dmg`
+`.github/workflows/release.yml`); every published tag produces a release with `.exe`, `.dmg`
 and Linux packages.
 
 ---
 
 ## 📄 License
 
-**[CC BY 4.0](LICENSE)** (Attribution 4.0 International) — free to use, share and adapt,
+**[CC BY 4.0](LICENSE)** (Attribution 4.0 International): free to use, share and adapt,
 including commercially, **as long as you credit the creator**:
 "KI AffAIrs (Claus Zeißler)" · [affairs-consulting.de](https://www.affairs-consulting.de).
 
+**Trademark and logo are excluded:** the names "KI AffAIrs" and "SnippetAffAIrs" and the
+KI AffAIrs logo (`src/components/Logo.tsx`, `src-tauri/icons/`) are not covered by this
+license. If you build on this code, replace them with your own branding.
+
 espanso itself is GPL-3.0 and is only invoked as a separate program (not embedded).
+
+Full attribution and exception details: see [`NOTICE`](NOTICE).
 
 ---
 

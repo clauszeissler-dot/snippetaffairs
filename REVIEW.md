@@ -4,11 +4,12 @@ Die Checkliste für den adversarialen Prüfdurchgang (`/pruefen`), nach dem
 Code-Security-Quality-Rezept der [Loop Library](https://github.com/clauszeissler-dot/loopAffAIrs):
 Builder → **Verifier** → Loop-Controller.
 
-**Jede Zeile hier steht, weil sie in diesem Repo schon einmal einen echten Fehler gefunden hat.**
-Keine generischen „achte auf Qualität"-Punkte. Wer einen neuen Fehlertyp findet, ergänzt eine Zeile.
+**Die meisten Zeilen hier stehen, weil sie in diesem Repo schon einmal einen echten Fehler
+gefunden haben.** Keine generischen „achte auf Qualität“-Punkte. Wer einen neuen Fehlertyp
+findet, ergänzt eine Zeile.
 
-Der Verifier fragt „**was stimmt hier nicht?**", nicht „ist das gut?". Ein Punkt gilt erst als
-geprüft, wenn ein Kommando-Output oder ein Test ihn belegt — nicht, wenn der Code plausibel aussieht.
+Der Verifier fragt „**was stimmt hier nicht?**“, nicht „ist das gut?“. Ein Punkt gilt erst als
+geprüft, wenn ein Kommando-Output oder ein Test ihn belegt, nicht, wenn der Code plausibel aussieht.
 
 ---
 
@@ -123,6 +124,14 @@ Die App schreibt fremde Nutzerdateien.
 
 - [ ] Marke/Logo von der Lizenz ausgenommen?
 - [ ] Keine Secrets, keine PII in Reports (`createReport`), keine privaten Pfade in Artefakten?
+- [ ] LICENSE ist reiner SPDX-Text ohne vorangestellten Header, Namensnennung steht in NOTICE?
+- [ ] Nach dem Push per `curl -s api.github.com/repos/<owner>/<repo> | grep spdx_id` gegengeprüft,
+      dass GitHub die Lizenz tatsächlich erkennt (nicht nur die Oberfläche angeschaut)?
+
+> Gefunden: Ein vorangestellter Attributions-Header in LICENSE ließ GitHub die Lizenz als
+> `"key": "other", "spdx_id": "NOASSERTION"` einstufen statt als CC-BY-4.0, obwohl der
+> vollständige Lizenztext weiter unten in der Datei stand. Fix: LICENSE = reiner SPDX-Text,
+> Namensnennung und Marken-Ausnahme in eine separate NOTICE ausgelagert.
 
 ## 10. Git — HIGH
 

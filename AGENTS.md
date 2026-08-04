@@ -202,7 +202,8 @@ Navigation, `fetch`), muss die CSP entsprechend erweitern.
 **Dev-CSP (`devCsp`) ist absichtlich lockerer** und gilt nur unter `bun run tauri dev`
 (laut Tauri-Schema greift sonst `csp` auch im Dev). Sie erlaubt zusätzlich
 `'unsafe-inline' 'unsafe-eval'` für Skripte (Vite/React-Refresh injizieren ein Inline-
-Preamble-Skript) und `ws://localhost:*`/`http://localhost:*` für den HMR-WebSocket. Die
-**erlaubte Host-Liste (GitHub-Hub, `ipc:`) ist in beiden identisch** — der Dev-Rauchtest
+Preamble-Skript), `ws://localhost:*`/`http://localhost:*` für den HMR-WebSocket sowie
+zusätzlich `blob:` in `img-src` (Vite liefert manche Dev-Assets als Blob-URL aus). Die
+**erlaubte Host-Liste (GitHub-Hub, `ipc:`) ist in beiden identisch**, der Dev-Rauchtest
 prüft also dieselbe Freigabe wie die Produktion. Diese Lockerung **nie** in `csp`
 übernehmen.
